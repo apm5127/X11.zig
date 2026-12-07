@@ -323,7 +323,7 @@ fn buildFn(pkg_builder: *VerboseBuilder) !void {
 
     pkg_builder.linkLibC(lib);
 
-    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "XlibConf.h.in" }, .autoconf_undef, .{
+    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "XlibConf.h.in" }, .autoconf_header, .{
         .XTHREADS = 1,
         .XUSE_MTSAFE_API = 1,
     });
@@ -333,13 +333,13 @@ fn buildFn(pkg_builder: *VerboseBuilder) !void {
     xcursor_version = xcursor_version[std.mem.indexOfAny(u8, xcursor_version, "0123456789").?..];
     const xcursor_version_sem = std.SemanticVersion.parse(xcursor_version) catch unreachable;
 
-    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "Xcursor", "Xcursor.h.in" }, .autoconf_undef, .{
+    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "Xcursor", "Xcursor.h.in" }, .autoconf_header, .{
         .XCURSOR_LIB_MAJOR = @as(i64, @intCast(xcursor_version_sem.major)),
         .XCURSOR_LIB_MINOR = @as(i64, @intCast(xcursor_version_sem.minor)),
         .XCURSOR_LIB_REVISION = @as(i64, @intCast(xcursor_version_sem.patch)),
     });
 
-    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "Xpoll.h.in" }, .autoconf_at, .{
+    pkg_builder.generateConfigHeader(lib, &.{ "X11", "include" }, &.{ "X11", "Xpoll.h.in" }, .autoconf_file, .{
         .USE_FDS_BITS = "__fds_bits",
     });
 
